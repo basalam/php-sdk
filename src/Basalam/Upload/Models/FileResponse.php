@@ -8,7 +8,7 @@ namespace Basalam\Upload\Models;
  */
 class FileResponse implements \JsonSerializable
 {
-    // Required fields according to OpenAPI
+    // Non-null model fields. fromArray() normalizes optional media metadata.
     private int $id;
     private string $fileName;
     private string $fileNameAlone;
@@ -79,11 +79,11 @@ class FileResponse implements \JsonSerializable
             $data['file_name'],
             $data['file_name_alone'],
             $data['path'],
-            $data['format'],
+            $data['format'] ?? '',
             $data['type'],
             $data['file_type'],
-            $data['width'],
-            $data['height'],
+            $data['width'] ?? 0,
+            $data['height'] ?? 0,
             $data['size'],
             $data['urls'],
             $data['created_at'],
