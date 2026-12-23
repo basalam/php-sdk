@@ -25,6 +25,13 @@ documents, videos), assign custom file names and expiration times, and receive f
 - `customUniqueName` – Optional custom name for the file
 - `expireMinutes` – Optional expiration time in minutes
 
+### Missing file metadata
+
+When the upload response omits a field or returns `null`, `FileResponse::fromArray()`
+uses an empty string for `format` and zero for each missing dimension (`width` or `height`).
+These values also appear in array and JSON output. Check for positive dimensions before
+calculating an aspect ratio.
+
 ## Examples
 
 ### Initial Configuration
