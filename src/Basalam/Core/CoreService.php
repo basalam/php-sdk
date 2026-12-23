@@ -365,9 +365,7 @@ class CoreService extends BaseClient
                              $videoFile = null
     ): ProductResponseSchema
     {
-        // Create a copy of the request to avoid modifying the original
-        $enhancedRequest = clone $request;
-        $enhancedData = $enhancedRequest->toArray();
+        $enhancedData = $request->toUpdateArray();
 
         // If files are provided, upload them first
         if (!empty($photoFiles) || $videoFile !== null) {
@@ -429,8 +427,6 @@ class CoreService extends BaseClient
             } elseif ($existingVideoId !== null) {
                 $enhancedData['video'] = $existingVideoId;
             }
-        } else {
-            $enhancedData = $request->toArray();
         }
 
         // Update the product with enhanced request

@@ -364,6 +364,11 @@ function updateBulkProductsExample()
 
 ### Update Product
 
+For a price-only update, pass `new ProductRequestSchema(['primary_price' => 420000])`.
+The SDK omits creation defaults for `status`, `preparation_days` and `is_wholesale`
+when those fields are missing or null. To set a field to its default (for example,
+`is_wholesale` to `false`), include it explicitly in the constructor array.
+
 ```php
 use Basalam\Core\Models\ProductRequestSchema;
 

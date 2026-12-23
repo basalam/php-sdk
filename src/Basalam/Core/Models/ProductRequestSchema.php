@@ -31,6 +31,9 @@ class ProductRequestSchema implements \JsonSerializable
     public ?PackagingDimensionsRequestItem $packaging_dimensions;
     public bool $is_wholesale;
 
+    /** @var array<string, int|bool> Creation defaults not supplied by the caller. */
+    private array $implicitDefaults = [];
+
     public function __construct(array $data)
     {
         $this->name = $data['name'] ?? null;
@@ -81,6 +84,24 @@ class ProductRequestSchema implements \JsonSerializable
             : null;
 
         $this->is_wholesale = $data['is_wholesale'] ?? false;
+
+        foreach (['status', 'preparation_days', 'is_wholesale'] as $field) {
+            if (!isset($data[$field])) {
+                $this->implicitDefaults[$field] = $this->$field;
+            }
+        }
+    }
+
+    public function toUpdateArray(): array
+    {
+        $result = $this->toArray();
+        foreach ($this->implicitDefaults as $field => $default) {
+            if ($result[$field] === $default) {
+                unset($result[$field]);
+            }
+        }
+
+        return $result;
     }
 
     public function toArray(): array
